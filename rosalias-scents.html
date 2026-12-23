@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROSALIA'S SCENTS — Luxury Perfumes &amp; Private Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#0c382e',
+              dark: '#07241e',
+              light: '#145244',
+            },
+            gold: {
+              DEFAULT: '#c8a962',
+              light: '#e2c88a',
+              dark: '#a58742',
+            },
+            cream: {
+              DEFAULT: '#f9f7f2',
+              dark: '#efe9dc',
+              card: '#f3eee3',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f9f7f2;
+      color: #0c382e;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #e2c88a 0%, #c8a962 55%, #a58742 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-glow {
+      background-image:
+        radial-gradient(circle at 80% 30%, rgba(200, 169, 98, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 15% 80%, rgba(200, 169, 98, 0.08) 0%, transparent 45%);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s ease-out forwards;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f9f7f2; }
+    ::-webkit-scrollbar-thumb { background: #c8a962; border-radius: 999px; }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <div class="bg-forest-dark text-gold-light text-[11px] sm:text-xs tracking-widest uppercase py-2 px-4 text-center border-b border-gold/20 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+    <span>@rosalia.scents12</span>
+    <span class="opacity-40">&bull;</span>
+    <span>Fawry Pay &amp; InstaPay Ready</span>
+    <span class="opacity-40">&bull;</span>
+    <span id="topPhotoStatus">0 / 10 Real Photos Attached</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Monogram SVG -->
+        <button type="button" onclick="switchView('store')" class="flex items-center gap-3 text-left shrink-0 group">
+          <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" aria-label="Rosalia's Scents Logo">
+            <circle cx="60" cy="60" r="57" fill="#0c382e" stroke="#c8a962" stroke-width="2.5" />
+            <circle cx="60" cy="60" r="51" fill="none" stroke="#c8a962" stroke-width="0.8" stroke-opacity="0.55" />
+            <rect x="51" y="21" width="18" height="10" rx="2" fill="none" stroke="#c8a962" stroke-width="2" />
+            <line x1="54" y1="21" x2="66" y2="21" stroke="#c8a962" stroke-width="2" />
+            <path d="M53 31 H67 V37 C77 39 82 47 82 57 V74 C82 78 79 81 75 81 H45 C41 81 38 78 38 74 V57 C38 47 43 39 53 37 Z" fill="none" stroke="#c8a962" stroke-width="2" />
+            <text x="60" y="67" text-anchor="middle" fill="#c8a962" font-family="'Playfair Display', Georgia, serif" font-size="27" font-weight="600">R</text>
+            <text x="60" y="95" text-anchor="middle" fill="#e2c88a" font-family="'Playfair Display', Georgia, serif" font-size="8.5" letter-spacing="1.8" font-weight="600">ROSALIA'S</text>
+            <text x="60" y="105" text-anchor="middle" fill="#c8a962" font-family="Inter, sans-serif" font-size="6.2" letter-spacing="2.6">SCENTS</text>
+          </svg>
+          <div class="hidden sm:block leading-tight">
+            <span class="block font-serif text-lg font-bold tracking-wider text-forest">ROSALIA'S</span>
+            <span class="block text-[10px] uppercase tracking-[0.3em] text-gold-dark -mt-0.5">Scents</span>
+          </div>
+        </button>
+
+        <!-- Search + Studio + Cart -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 justify-end max-w-xl">
+          <div id="searchWrapper" class="relative w-full max-w-[210px] sm:max-w-[260px]">
+            <svg class="w-4 h-4 text-forest/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search fragrances..."
+              class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-gold/35 rounded-full text-forest placeholder:text-forest/45 focus:outline-none focus:ring-2 focus:ring-gold/60"
+            />
+          </div>
+
+          <button
+            type="button"
+            onclick="openCart()"
+            aria-label="Open Cart"
+            class="relative p-2.5 rounded-full bg-forest text-gold-light hover:bg-forest-light transition shadow-sm shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cartBadge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-gold text-forest-dark text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== STOREFRONT VIEW ===================== -->
+  <main id="storeView" class="flex-1">
+    <!-- Hero -->
+    <section class="relative bg-forest text-cream overflow-hidden hero-glow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl mx-auto text-center animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-forest-dark/70 text-gold-light text-xs uppercase tracking-[0.22em] mb-5">
+            <span>Boutique Parfumerie</span>
+            <span class="w-1 h-1 rounded-full bg-gold"></span>
+            <span>50ml • 100ml • 150ml</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide gold-text">
+            ROSALIA'S SCENTS
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-cream/85 font-light max-w-2xl mx-auto">
+            Curated designer icons and rich oriental ouds. Attach your real bottle photos anytime inside the Private Studio — zero mismatched stock images.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <a href="#catalog" class="px-8 py-3.5 rounded-full bg-gold text-forest-dark font-semibold text-sm uppercase tracking-wider hover:bg-gold-light transition shadow-lg">
+              Shop Collection
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">Signature Lineup</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1">Our 10 Fragrances</h2>
+        </div>
+        <div id="categoryTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- ===================== PRIVATE PHOTO & STORE STUDIO VIEW ===================== -->
+  <section id="studioView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- PIN Lock Screen -->
+    <div id="studioLockScreen" class="max-w-md mx-auto bg-white rounded-3xl border border-gold/35 p-8 shadow-xl text-center animate-fade-up">
+      <div class="w-14 h-14 rounded-2xl bg-forest text-gold-light flex items-center justify-center mx-auto mb-4 shadow">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 class="font-serif text-2xl font-bold text-forest">Private Photo &amp; Store Studio</h2>
+      <p class="text-sm text-forest/65 mt-1.5 mb-6">Enter your studio PIN to upload real photos, manage backups, and configure Payout &amp; Fawry Pay.</p>
+      <form onsubmit="unlockStudio(event)" class="space-y-4">
+        <input
+          id="studioPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="8"
+          required
+          placeholder="PIN (Default: 2026)"
+          class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-cream/60 text-center text-lg tracking-[0.35em] font-semibold text-forest focus:outline-none focus:ring-2 focus:ring-gold"
+        />
+        <button type="submit" class="w-full py-3.5 rounded-full bg-forest text-gold-light font-semibold text-sm uppercase tracking-wider hover:bg-forest-light transition">
+          Unlock Studio
+        </button>
+      </form>
+      <p id="pinError" class="hidden text-xs text-red-600 font-medium mt-3">Incorrect PIN. Default is 2026.</p>
+    </div>
+
+    <!-- Unlocked Studio Workspace -->
+    <div id="studioWorkspace" class="hidden space-y-8 animate-fade-up">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-forest text-cream rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-lg">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-gold-light font-semibold">Protected Workspace</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Photo Assignment &amp; Payout Studio</h2>
+          <p class="text-sm text-cream/75 mt-1" id="studioStorageInfo">Storage usage: calculating...</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-gold text-forest-dark text-xs font-bold uppercase tracking-wider hover:bg-gold-light transition">
+            Export JSON Backup
+          </button>
+          <label class="px-4 py-2.5 rounded-xl border border-gold/50 text-gold-light text-xs font-semibold uppercase tracking-wider hover:bg-gold/10 transition cursor-pointer">
+            Import JSON
+            <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="lockStudio()" class="px-4 py-2.5 rounded-xl border border-cream/30 text-cream/85 text-xs font-semibold uppercase tracking-wider hover:bg-white/10 transition">
+            Lock
+          </button>
+        </div>
+      </div>
+
+      <!-- Drag & Drop Batch Uploader -->
+      <div
+        id="dropZone"
+        class="border-2 border-dashed border-gold/60 bg-white rounded-3xl p-8 text-center transition hover:border-forest cursor-pointer"
+      >
+        <input id="batchFileInput" type="file" accept="image/*" multiple class="hidden" />
+        <p class="font-serif text-xl font-bold text-forest">Drag &amp; Drop Real Perfume Photos Here</p>
+        <p class="text-sm text-forest/65 mt-1">Or click to select multiple photos from your device — automatically compressed for localStorage.</p>
+        <button type="button" onclick="document.getElementById('batchFileInput').click()" class="mt-4 px-6 py-2.5 rounded-full bg-forest text-gold-light text-xs font-semibold uppercase tracking-wider hover:bg-forest-light transition">
+          Choose Photos
+        </button>
+        <!-- Unassigned Staging Strip -->
+        <div id="stagedPhotosWrap" class="hidden mt-6 pt-6 border-t border-gold/20 text-left">
+          <p class="text-xs uppercase tracking-wider font-bold text-gold-dark mb-3">Staged Photos (Click a product button to assign)</p>
+          <div id="stagedPhotosList" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Per-Product Photo Assignment Grid -->
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-forest mb-4">Assign Photos to Products</h3>
+        <div id="studioProductList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- Payout & Fawry Pay + PIN Settings -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <form onsubmit="saveStoreSettings(event)" class="bg-white rounded-3xl border border-gold/30 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 class="font-serif text-xl font-bold text-forest">Payout Destination Settings</h3>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">Beneficiary Name</label>
+            <input id="cfgBeneficiary" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">InstaPay / Wallet Alias or Phone</label>
+              <input id="cfgInstapay" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">Bank IBAN / Account</label>
+              <input id="cfgIban" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">Payout Schedule Note</label>
+            <input id="cfgSchedule" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-full bg-forest text-gold-light text-xs font-bold uppercase tracking-wider hover:bg-forest-light transition">
+            Save Payout Settings
+          </button>
+        </form>
+
+        <form onsubmit="saveFawryAndPin(event)" class="bg-white rounded-3xl border border-gold/30 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 class="font-serif text-xl font-bold text-forest">Fawry Pay &amp; Studio PIN</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">Fawry Biller / Merchant Code</label>
+              <input id="cfgFawryCode" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">WhatsApp Order Number</label>
+              <input id="cfgWhatsapp" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">Fawry Payment Instructions</label>
+            <input id="cfgFawryNote" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-forest/70 mb-1">New Studio PIN (4–8 digits)</label>
+            <input id="cfgPin" type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="Leave blank to keep current PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-full bg-gold text-forest-dark text-xs font-bold uppercase tracking-wider hover:bg-gold-light transition">
+            Update Fawry &amp; PIN
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest text-cream/80 py-8 mt-auto border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p class="font-serif text-gold-light text-sm">ROSALIA'S SCENTS (@rosalia.scents12)</p>
+      <p>Strict Real-Photo Mode &bull; Offline LocalStorage &bull; Fawry Pay &amp; Payout Ready</p>
+    </div>
+  </footer>
+
+  <!-- ===================== QUICK VIEW MODAL ===================== -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-xs">
+    <div class="relative w-full max-w-2xl bg-cream rounded-3xl border border-gold/40 shadow-2xl overflow-hidden animate-fade-up">
+      <button type="button" onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white text-forest hover:bg-forest hover:text-gold-light flex items-center justify-center shadow">✕</button>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <div id="qvImageBox" class="bg-cream-card p-6 flex items-center justify-center min-h-[260px]"></div>
+        <div class="p-6 flex flex-col justify-between">
+          <div>
+            <p id="qvBrand" class="text-[11px] uppercase tracking-[0.22em] text-gold-dark font-semibold"></p>
+            <h3 id="qvName" class="font-serif text-2xl font-bold text-forest mt-1"></h3>
+            <p id="qvNotes" class="text-xs text-forest/70 mt-2"></p>
+            <div class="mt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-forest/70 mb-2">Bottle Size</p>
+              <div id="qvSizes" class="grid grid-cols-3 gap-2"></div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold/25 flex items-center justify-between">
+            <span id="qvPrice" class="font-serif text-xl font-bold text-forest"></span>
+            <button type="button" id="qvAddBtn" class="px-5 py-2.5 rounded-full bg-forest text-gold-light text-xs font-semibold uppercase tracking-wider hover:bg-forest-light transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CART DRAWER ===================== -->
+  <div id="cartBackdrop" onclick="closeCart()" class="fixed inset-0 z-50 hidden bg-forest-dark/60"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream border-l border-gold/35 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 bg-forest text-cream flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-gold-light">Shopping Cart</h3>
+        <p id="cartCountLabel" class="text-xs text-cream/70">0 items</p>
+      </div>
+      <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full bg-forest-light text-gold-light hover:bg-gold hover:text-forest-dark flex items-center justify-center">✕</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 bg-white border-t border-gold/25 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-forest/75">Subtotal</span>
+        <span id="cartSubtotal" class="font-serif text-2xl font-bold text-forest">EGP 0</span>
+      </div>
+      <button type="button" id="openCheckoutBtn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 rounded-full bg-forest text-gold-light font-semibold text-sm uppercase tracking-wider hover:bg-forest-light disabled:opacity-40 transition">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== CHECKOUT MODAL (PAYOUT + FAWRY PAY + COD/WHATSAPP) ===================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/75 backdrop-blur-xs">
+    <div class="relative w-full max-w-xl bg-cream rounded-3xl border border-gold/40 shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto animate-fade-up">
+      <button type="button" onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-forest hover:bg-forest hover:text-gold-light flex items-center justify-center shadow">✕</button>
+      <h3 class="font-serif text-2xl font-bold text-forest">Checkout &amp; Payout</h3>
+      <p class="text-xs text-forest/65 mt-0.5 mb-5">Order Total: <strong id="coTotal" class="text-forest">EGP 0</strong></p>
+
+      <form id="checkoutForm" onsubmit="confirmOrder(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="coName" type="text" required placeholder="Customer Full Name" class="px-3.5 py-2.5 rounded-xl border border-gold/35 bg-white text-sm" />
+          <input id="coPhone" type="tel" required placeholder="Phone (010...)" class="px-3.5 py-2.5 rounded-xl border border-gold/35 bg-white text-sm" />
+        </div>
+        <input id="coAddress" type="text" required placeholder="Delivery Address (City, Street, Building)" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-white text-sm" />
+
+        <!-- Payment Method Selector -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-forest/75 mb-2">Payment Method</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setPayMethod('fawry')" id="pmFawry" class="pm-btn py-2.5 px-2 rounded-xl border-2 border-forest bg-forest text-gold-light text-xs font-bold">Fawry Pay</button>
+            <button type="button" onclick="setPayMethod('payout')" id="pmPayout" class="pm-btn py-2.5 px-2 rounded-xl border border-gold/35 bg-white text-forest text-xs font-semibold">Payout / InstaPay</button>
+            <button type="button" onclick="setPayMethod('cod')" id="pmCod" class="pm-btn py-2.5 px-2 rounded-xl border border-gold/35 bg-white text-forest text-xs font-semibold">COD / WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- Payout Destination Preview Box -->
+        <div id="payoutPreviewBox" class="p-4 rounded-2xl bg-forest text-cream border border-gold/35 text-xs space-y-1">
+          <p class="text-gold-light font-bold uppercase tracking-wider">Merchant Payout Destination</p>
+          <p id="coBeneficiary"></p>
+          <p id="coInstapay"></p>
+          <p id="coIban"></p>
+          <p id="coSchedule" class="text-cream/65"></p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-gold text-forest-dark font-bold text-sm uppercase tracking-wider hover:bg-gold-light transition shadow">
+          Generate Order &amp; Receipt
+        </button>
+      </form>
+
+      <!-- Fawry / Receipt Panel -->
+      <div id="receiptBox" class="hidden mt-5 p-5 rounded-2xl bg-white border-2 border-gold space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Order Receipt</span>
+          <span id="receiptTimer" class="text-xs font-mono font-bold text-forest bg-cream px-2.5 py-1 rounded-full">23:59:59</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream">
+          <div>
+            <p class="text-[11px] text-forest/60">Fawry / Order Reference</p>
+            <p id="receiptRef" class="font-mono text-lg font-bold text-forest tracking-wider"></p>
+          </div>
+          <button type="button" onclick="copyRefCode()" class="px-3.5 py-2 rounded-lg bg-forest text-gold-light text-xs font-semibold">Copy</button>
+        </div>
+        <p id="receiptDetails" class="text-xs text-forest/75 whitespace-pre-line"></p>
+        <a id="receiptWhatsappLink" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-full bg-forest text-gold-light text-xs font-bold uppercase tracking-wider">
+          Send Receipt via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-full bg-forest text-gold-light text-sm font-medium shadow-xl border border-gold/40 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    const STORE_KEY = 'rosalia_scents_store_v1';
+    const CHANNEL_NAME = 'rosalia_scents_sync';
+    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'ysl-libre-intense', name: 'YSL Libre Intense', brand: 'Yves Saint Laurent', category: 'Women', notes: 'Lavender, Orange Blossom, Madagascar Vanilla', price50: 1250, price100: 1850, price150: 2550, image: '' },
+      { id: 'acqua-di-gio', name: 'Acqua di Giò', brand: 'Giorgio Armani', category: 'Men', notes: 'Bergamot, Marine Notes, Cedarwood', price50: 1100, price100: 1650, price150: 2280, image: '' },
+      { id: 'black-opium', name: 'Black Opium', brand: 'Yves Saint Laurent', category: 'Women', notes: 'Black Coffee, White Flowers, Vanilla', price50: 1300, price100: 1900, price150: 2620, image: '' },
+      { id: 'dior-sauvage', name: 'Dior Sauvage', brand: 'Christian Dior', category: 'Men', notes: 'Calabrian Bergamot, Sandalwood, Olibanum', price50: 1450, price100: 2150, price150: 2950, image: '' },
+      { id: '212-sexy-men', name: '212 Sexy Men/Men', brand: 'Carolina Herrera', category: 'Men', notes: 'Mandarin, Cardamom, Amber, Musk', price50: 1180, price100: 1750, price150: 2400, image: '' },
+      { id: 'gucci-intense-oud', name: 'Gucci Intense Oud', brand: 'Gucci', category: 'Oud & Oriental', notes: 'Incense, Agarwood Oud, Amber, Leather', price50: 1600, price100: 2350, price150: 3200, image: '' },
+      { id: 'shaghaf-oud-azraq', name: 'Shaghaf Oud Azraq', brand: 'Swiss Arabian', category: 'Oud & Oriental', notes: 'Honey, Oud, Cinnamon, Vanilla', price50: 980, price100: 1450, price150: 1980, image: '' },
+      { id: 'azzaro-pour-homme', name: 'Azzaro Pour Homme', brand: 'Azzaro', category: 'Men', notes: 'Star Anise, Lavender, Oakmoss, Vetiver', price50: 920, price100: 1350, price150: 1850, image: '' },
+      { id: 'cadillac', name: 'Cadillac', brand: 'Cadillac', category: 'Men', notes: 'Grapefruit, Geranium, Ebony Wood', price50: 780, price100: 1150, price150: 1580, image: '' },
+      { id: 'red-luxury-edition', name: 'Red Luxury Edition', brand: "Rosalia's Curated", category: 'Oud & Oriental', notes: 'Red Berries, Saffron, Warm Amber', price50: 1050, price100: 1550, price150: 2120, image: '' },
+    ];
+
+    function normalizeProduct(p) {
+      const fallback = DEFAULT_PRODUCTS.find((d) => d.id === p.id) || {};
+      const price50 = Number(p.price50 ?? p.prices?.['50ml'] ?? fallback.price50 ?? 1000);
+      const price100 = Number(p.price100 ?? p.prices?.['100ml'] ?? fallback.price100 ?? 1500);
+      const price150 = Number(p.price150 ?? p.prices?.['150ml'] ?? fallback.price150 ?? 2100);
+      return {
+        id: p.id,
+        name: p.name || fallback.name || 'Perfume',
+        brand: p.brand || fallback.brand || "Rosalia's Scents",
+        category: p.category || fallback.category || 'Men',
+        notes: p.notes || fallback.notes || 'Curated luxury fragrance',
+        image: p.image || '',
+        prices: { '50ml': price50, '100ml': price100, '150ml': price150 },
+      };
+    }
+
+    function defaultState() {
+      return {
+        products: DEFAULT_PRODUCTS.map(normalizeProduct),
+        payouts: {
+          whatsapp: '201000000000',
+          instapay: 'rosalia.scents@instapay',
+          fawry: 'FAWRY-98421',
+          bank: '',
+          currency: 'EGP',
+        },
+        orders: [],
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          payouts: { ...base.payouts, ...(parsed.payouts || {}) },
+          products: Array.isArray(parsed.products) && parsed.products.length
+            ? parsed.products.map(normalizeProduct)
+            : base.products,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let selectedSizes = {};
+    let cart = [];
+    let payMethod = 'fawry';
+    let timerInterval = null;
+
+    function getProducts() {
+      return state.products || [];
+    }
+
+    function syncSelectedSizes() {
+      getProducts().forEach((p) => {
+        if (!selectedSizes[p.id]) selectedSizes[p.id] = '100ml';
+      });
+    }
+    syncSelectedSizes();
+
+    function saveOrderToStore(orderObj) {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        const current = raw ? JSON.parse(raw) : {};
+        current.orders = Array.isArray(current.orders) ? current.orders : [];
+        current.orders.push(orderObj);
+        localStorage.setItem(STORE_KEY, JSON.stringify(current));
+        syncChannel?.postMessage({ type: 'STORE_UPDATED', at: Date.now() });
+      } catch {
+        // Ignore storage write errors
+      }
+    }
+
+    function getInitials(name) {
+      return (name || 'RS').split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    }
+
+    function renderProductMedia(product, compact = false) {
+      const photo = product?.image || '';
+      if (photo && typeof photo === 'string' && photo.trim() !== '') {
+        return `<img src="${photo}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.remove();" />`;
+      }
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-forest/95 to-forest-dark text-gold-light p-4 text-center">
+          <div class="${compact ? 'w-10 h-10 text-sm' : 'w-16 h-16 text-xl'} rounded-2xl border border-gold/60 flex items-center justify-center font-serif font-bold mb-2">
+            ${getInitials(product?.name)}
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold/80">No Photo Yet</span>
+          ${!compact && product ? `<span class="text-[11px] text-cream/70 mt-1 line-clamp-1">${product.name}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function updatePhotoStatusBadge() {
+      const list = getProducts();
+      const count = list.filter((p) => p.image && p.image.trim() !== '').length;
+      const el = document.getElementById('topPhotoStatus');
+      if (el) el.textContent = `${count} / ${list.length} Real Photos Attached`;
+    }
+
+    function formatEGP(amount) {
+      const cur = state.payouts?.currency || 'EGP';
+      return `${cur} ${Number(amount || 0).toLocaleString('en-EG')}`;
+    }
+
+    function renderCategoryTabs() {
+      const tabs = ['All', 'Men', 'Women', 'Oud & Oriental'];
+      document.getElementById('categoryTabs').innerHTML = tabs
+        .map((t) => `
+          <button type="button" onclick="activeCategory='${t}'; renderCategoryTabs(); renderCatalog();"
+            class="px-4 py-2 rounded-full text-xs font-semibold border transition ${
+              activeCategory === t
+                ? 'bg-forest text-gold-light border-forest'
+                : 'bg-white text-forest border-gold/35 hover:bg-cream-dark'
+            }">${t}</button>
+        `).join('');
+    }
+
+    function renderCatalog() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = getProducts().filter((p) => {
+        const catOk = activeCategory === 'All' || p.category === activeCategory;
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById('productGrid').innerHTML = filtered.map((p) => {
+        const size = selectedSizes[p.id] || '100ml';
+        const price = p.prices[size];
+        const hasPhoto = Boolean(p.image && p.image.trim() !== '');
+        return `
+          <article class="bg-white rounded-2xl border border-gold/25 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+            <div onclick="openQuickView('${p.id}')" class="relative h-56 bg-cream-card cursor-pointer overflow-hidden">
+              ${renderProductMedia(p)}
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                hasPhoto ? 'bg-forest text-gold-light' : 'bg-white/90 text-forest border border-gold/30'
+              }">${hasPhoto ? 'Real Photo' : 'Placeholder'}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <p class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">${p.brand}</p>
+              <h3 onclick="openQuickView('${p.id}')" class="font-serif text-base font-bold text-forest cursor-pointer hover:text-gold-dark">${p.name}</h3>
+              <p class="text-xs text-forest/65 mt-1 mb-3">${p.notes}</p>
+              <div class="grid grid-cols-3 gap-1.5 mb-3">
+                ${['50ml', '100ml', '150ml'].map((s) => `
+                  <button type="button" onclick="selectedSizes['${p.id}']='${s}'; renderCatalog();"
+                    class="py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                      size === s ? 'bg-forest text-gold-light border-forest' : 'bg-cream text-forest border-gold/30'
+                    }">${s}</button>
+                `).join('')}
+              </div>
+              <div class="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-gold/15">
+                <span class="font-serif text-lg font-bold text-forest">${formatEGP(price)}</span>
+                <button type="button" onclick="addToCart('${p.id}', '${size}')" class="px-4 py-2 rounded-xl bg-forest text-gold-light text-xs font-semibold hover:bg-forest-light transition">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openQuickView(id) {
+      const p = getProducts().find((x) => x.id === id);
+      if (!p) return;
+      const size = selectedSizes[id] || '100ml';
+      document.getElementById('qvImageBox').innerHTML = `<div class="w-full h-64 rounded-2xl overflow-hidden">${renderProductMedia(p)}</div>`;
+      document.getElementById('qvBrand').textContent = `${p.brand} • ${p.category}`;
+      document.getElementById('qvName').textContent = p.name;
+      document.getElementById('qvNotes').textContent = p.notes;
+      document.getElementById('qvSizes').innerHTML = ['50ml', '100ml', '150ml'].map((s) => `
+        <button type="button" onclick="selectedSizes['${id}']='${s}'; openQuickView('${id}');"
+          class="py-2 rounded-lg text-xs font-semibold border ${size === s ? 'bg-forest text-gold-light border-forest' : 'bg-white text-forest border-gold/35'}">${s}</button>
+      `).join('');
+      document.getElementById('qvPrice').textContent = formatEGP(p.prices[size]);
+      document.getElementById('qvAddBtn').onclick = () => { addToCart(id, size); closeQuickView(); openCart(); };
+      const m = document.getElementById('quickViewModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const m = document.getElementById('quickViewModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function addToCart(productId, size) {
+      const p = getProducts().find((x) => x.id === productId);
+      if (!p) return;
+      const key = `${productId}__${size}`;
+      const existing = cart.find((i) => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id: productId, name: p.name, size, price: p.prices[size], qty: 1 });
+      renderCart();
+      showToast(`Added ${p.name} (${size})`);
+    }
+
+    function updateQty(key, delta) {
+      const item = cart.find((i) => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.key !== key);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('cartCountLabel').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+      document.getElementById('cartSubtotal').textContent = formatEGP(subtotal);
+      document.getElementById('openCheckoutBtn').disabled = cart.length === 0;
+
+      const box = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        box.innerHTML = `<p class="text-center text-sm text-forest/60 py-14">Your cart is empty.</p>`;
+        return;
+      }
+      box.innerHTML = cart.map((i) => {
+        const prod = getProducts().find((p) => p.id === i.id);
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl bg-white border border-gold/25">
+            <div class="w-14 h-16 rounded-xl overflow-hidden shrink-0">${renderProductMedia(prod, true)}</div>
+            <div class="flex-1 min-w-0">
+              <p class="font-serif text-sm font-bold text-forest truncate">${i.name}</p>
+              <p class="text-xs text-gold-dark font-medium">${i.size}</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center border border-gold/35 rounded-full">
+                  <button type="button" onclick="updateQty('${i.key}', -1)" class="w-7 h-7 text-xs font-bold">-</button>
+                  <span class="w-6 text-center text-xs font-semibold">${i.qty}</span>
+                  <button type="button" onclick="updateQty('${i.key}', 1)" class="w-7 h-7 text-xs font-bold">+</button>
+                </div>
+                <span class="text-xs font-bold text-forest">${formatEGP(i.price * i.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+    function closeCart() {
+      document.getElementById('cartBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    function openCheckoutModal() {
+      closeCart();
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('coTotal').textContent = formatEGP(subtotal);
+      document.getElementById('receiptBox').classList.add('hidden');
+      syncPayoutPreview();
+      const m = document.getElementById('checkoutModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeCheckoutModal() {
+      const m = document.getElementById('checkoutModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function setPayMethod(method) {
+      payMethod = method;
+      ['fawry', 'payout', 'cod'].forEach((k) => {
+        const el = document.getElementById(`pm${k[0].toUpperCase() + k.slice(1)}`);
+        el.className = k === method
+          ? 'pm-btn py-2.5 px-2 rounded-xl border-2 border-forest bg-forest text-gold-light text-xs font-bold'
+          : 'pm-btn py-2.5 px-2 rounded-xl border border-gold/35 bg-white text-forest text-xs font-semibold';
+      });
+      syncPayoutPreview();
+    }
+    function syncPayoutPreview() {
+      const p = state.payouts || {};
+      document.getElementById('coBeneficiary').textContent = `Beneficiary: Rosalia's Scents`;
+      document.getElementById('coInstapay').textContent = `InstaPay / Wallet: ${p.instapay || '—'}`;
+      document.getElementById('coIban').textContent = `Fawry Code: ${p.fawry || '—'}`;
+      document.getElementById('coSchedule').textContent = p.bank ? `Bank / Payout: ${p.bank}` : '';
+    }
+
+    function confirmOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('coName').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const address = document.getElementById('coAddress').value.trim();
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const p = state.payouts || {};
+      const refCode = payMethod === 'fawry'
+        ? `${p.fawry || 'FAWRY'}-${Math.floor(100000 + Math.random() * 900000)}`
+        : `ROS-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      const itemsSummary = cart.map((i) => `${i.name} (${i.size}) x${i.qty}`).join(', ');
+      const itemsText = cart.map((i) => `• ${i.name} (${i.size}) x${i.qty} = ${formatEGP(i.price * i.qty)}`).join('\n');
+      const details =
+        `Method: ${payMethod.toUpperCase()}\n` +
+        `Customer: ${name} (${phone})\n` +
+        `Address: ${address}\n` +
+        `${itemsText}\n` +
+        `Total: ${formatEGP(subtotal)}`;
+
+      // Sync order to studio.html Orders tab
+      saveOrderToStore({
+        ref: refCode,
+        createdAt: new Date().toLocaleString(),
+        customer: { name, phone, address },
+        paymentMethod: payMethod.toUpperCase(),
+        itemsSummary,
+        total: subtotal,
+        status: 'Pending',
+      });
+
+      document.getElementById('receiptRef').textContent = refCode;
+      document.getElementById('receiptDetails').textContent = details;
+      document.getElementById('receiptBox').classList.remove('hidden');
+
+      const waNum = (p.whatsapp || '201000000000').replace(/\D/g, '');
+      const waMsg = encodeURIComponent(`ROSALIA'S SCENTS Order (${refCode})\n${details}`);
+      document.getElementById('receiptWhatsappLink').href = `https://wa.me/${waNum}?text=${waMsg}`;
+      startReceiptTimer(24 * 3600);
+      showToast('Order reference generated & synced');
+    }
+
+    function startReceiptTimer(seconds) {
+      clearInterval(timerInterval);
+      let rem = seconds;
+      const el = document.getElementById('receiptTimer');
+      const tick = () => {
+        const h = String(Math.floor(rem / 3600)).padStart(2, '0');
+        const m = String(Math.floor((rem % 3600) / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+        if (rem > 0) rem -= 1;
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function copyRefCode() {
+      const code = document.getElementById('receiptRef').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Reference code copied');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    function refreshFromStudio() {
+      state = loadState();
+      syncSelectedSizes();
+      updatePhotoStatusBadge();
+      renderCatalog();
+      renderCart();
+    }
+
+    // Real-time sync with studio.html
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORE_KEY) refreshFromStudio();
+    });
+    syncChannel?.addEventListener('message', (ev) => {
+      if (ev.data?.type === 'STORE_UPDATED') refreshFromStudio();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    // Init
+    updatePhotoStatusBadge();
+    renderCategoryTabs();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>

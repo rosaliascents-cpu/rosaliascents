@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Store Studio — ROSALIA'S SCENTS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { DEFAULT: '#0c382e', dark: '#082720', light: '#145042' },
+            gold: { DEFAULT: '#c8a962', light: '#e0c788', dark: '#a88a45' },
+            cream: { DEFAULT: '#f9f7f2', dark: '#efeae0', card: '#f4f0e7' },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #f9f7f2; color: #0c382e; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #e0c788 0%, #c8a962 50%, #a88a45 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f9f7f2; }
+    ::-webkit-scrollbar-thumb { background: #c8a962; border-radius: 999px; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen overflow-x-hidden">
+
+  <!-- ===================== LOCK SCREEN ===================== -->
+  <div id="lockScreen" class="fixed inset-0 z-50 bg-forest flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-forest-dark border border-gold/40 p-8 text-center shadow-2xl">
+      <div class="flex justify-center mb-4">
+        <svg class="w-20 h-20" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Rosalia's Scents Logo">
+          <circle cx="60" cy="60" r="57" fill="#0c382e" stroke="#c8a962" stroke-width="2.5" />
+          <circle cx="60" cy="60" r="51" fill="none" stroke="#c8a962" stroke-width="0.8" stroke-opacity="0.55" />
+          <rect x="51" y="21" width="18" height="10" rx="2" fill="none" stroke="#c8a962" stroke-width="2" />
+          <path d="M53 31 H67 V37 C77 39 82 47 82 57 V74 C82 78 79 81 75 81 H45 C41 81 38 78 38 74 V57 C38 47 43 39 53 37 Z" fill="none" stroke="#c8a962" stroke-width="2" />
+          <text x="60" y="67" text-anchor="middle" fill="#c8a962" font-family="'Playfair Display', Georgia, serif" font-size="27" font-weight="600">R</text>
+          <text x="60" y="95" text-anchor="middle" fill="#e0c788" font-family="'Playfair Display', Georgia, serif" font-size="8.5" letter-spacing="1.8" font-weight="600">ROSALIA'S</text>
+          <text x="60" y="105" text-anchor="middle" fill="#c8a962" font-family="Inter, sans-serif" font-size="6.2" letter-spacing="2.6">SCENTS</text>
+        </svg>
+      </div>
+      <p class="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold">Private Backstage</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text mt-1">Store Studio</h1>
+      <p class="text-xs text-cream/65 mt-2">Enter Password to manage photos, catalog, payouts, and orders.</p>
+
+      <form id="loginForm" class="mt-6 space-y-4">
+        <input
+          id="passwordInput"
+          type="password"
+          required
+          autocomplete="current-password"
+          placeholder="Enter Password"
+          class="w-full text-center tracking-[0.12em] text-base font-semibold py-3.5 px-4 rounded-2xl bg-forest border border-gold/40 text-gold-light placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-gold"
+        />
+        <p id="loginError" class="hidden text-xs text-red-300 font-medium">Incorrect password.</p>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-gold text-forest-dark font-semibold text-sm uppercase tracking-wider hover:bg-gold-light transition shadow-lg"
+        >
+          Unlock Studio
+        </button>
+      </form>
+      <p class="text-[11px] text-cream/45 mt-5">Protected Access &bull; @rosalia.scents12</p>
+    </div>
+  </div>
+
+  <!-- ===================== STUDIO APP ===================== -->
+  <div id="studioApp" class="hidden min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-forest text-cream border-b border-gold/30 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <svg class="w-11 h-11 shrink-0" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="57" fill="#082720" stroke="#c8a962" stroke-width="2.5" />
+            <rect x="51" y="21" width="18" height="10" rx="2" fill="none" stroke="#c8a962" stroke-width="2" />
+            <path d="M53 31 H67 V37 C77 39 82 47 82 57 V74 C82 78 79 81 75 81 H45 C41 81 38 78 38 74 V57 C38 47 43 39 53 37 Z" fill="none" stroke="#c8a962" stroke-width="2" />
+            <text x="60" y="67" text-anchor="middle" fill="#c8a962" font-family="Playfair Display" font-size="27" font-weight="600">R</text>
+          </svg>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-lg font-bold text-gold-light tracking-wide truncate">ROSALIA'S SCENTS</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold-light text-[10px] uppercase tracking-wider">Private Studio</span>
+            </div>
+            <p id="syncStatusText" class="text-[11px] text-cream/65 truncate">Cloudinary ready &bull; Synced</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a
+            href="rosalias-scents.html"
+            class="px-3.5 py-2 rounded-full border border-gold/45 text-gold-light text-xs font-semibold hover:bg-gold/10 transition"
+          >
+            Open Storefront
+          </a>
+          <button
+            id="lockBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-full bg-forest-light border border-gold/35 text-cream text-xs font-semibold hover:bg-gold hover:text-forest-dark transition"
+          >
+            Lock
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-6">
+      <!-- KPIs -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white border border-gold/25 p-4 shadow-xs">
+          <p class="text-[11px] uppercase tracking-wider text-forest/60 font-semibold">Perfumes</p>
+          <p id="kpiProducts" class="font-serif text-2xl font-bold text-forest mt-1">10</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gold/25 p-4 shadow-xs">
+          <p class="text-[11px] uppercase tracking-wider text-forest/60 font-semibold">With Photos</p>
+          <p id="kpiPhotos" class="font-serif text-2xl font-bold text-forest mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gold/25 p-4 shadow-xs">
+          <p class="text-[11px] uppercase tracking-wider text-forest/60 font-semibold">Saved Orders</p>
+          <p id="kpiOrders" class="font-serif text-2xl font-bold text-forest mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gold/25 p-4 shadow-xs">
+          <p class="text-[11px] uppercase tracking-wider text-forest/60 font-semibold">Storage Used</p>
+          <p id="kpiStorage" class="font-serif text-2xl font-bold text-forest mt-1">0 KB</p>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="flex flex-wrap gap-2 border-b border-gold/25 pb-4">
+        <button type="button" data-tab="catalog" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition">Photos &amp; Catalog</button>
+        <button type="button" data-tab="payouts" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition">Payouts &amp; Security</button>
+        <button type="button" data-tab="orders" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition">Orders</button>
+        <button type="button" data-tab="backup" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition">Backup</button>
+      </nav>
+
+      <!-- TAB 1: PHOTOS & CATALOG -->
+      <section id="tab-catalog" class="studio-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl bg-white border border-gold/30 p-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-forest">Photos &amp; Catalog</h2>
+            <p class="text-xs text-forest/65 mt-1">Drag &amp; drop a photo onto any perfume card to upload directly to Cloudinary, or paste a direct image URL.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="addProductBtn" class="px-4 py-2.5 rounded-full bg-forest text-gold-light text-xs font-semibold hover:bg-forest-light transition">+ Add Perfume</button>
+            <button type="button" id="resetDefaultsBtn" class="px-4 py-2.5 rounded-full border border-gold/45 text-forest text-xs font-semibold hover:bg-cream-dark transition">Reset Defaults</button>
+          </div>
+        </div>
+
+        <!-- Product Add/Edit Form -->
+        <form id="productForm" class="hidden rounded-3xl bg-white border-2 border-gold/50 p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="productFormTitle" class="font-serif text-xl font-bold text-forest">Add New Perfume</h3>
+            <button type="button" id="cancelProductFormBtn" class="text-xs text-forest/60 hover:text-forest font-semibold">Cancel</button>
+          </div>
+          <input type="hidden" id="editProductId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">Perfume Name</label>
+              <input id="prodName" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">Category</label>
+              <select id="prodCategory" class="w-full px-3.5 py-2 rounded-xl border border-gold/35 bg-cream/50 text-sm">
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Oud & Oriental">Oud &amp; Oriental</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">Image URL (optional)</label>
+              <input id="prodImage" type="url" placeholder="https://res.cloudinary.com/..." class="w-full px-3.5 py-2 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">50ml Price</label>
+              <input id="prodPrice50" type="number" min="1" required class="w-full px-3.5 py-2 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">100ml Price</label>
+              <input id="prodPrice100" type="number" min="1" required class="w-full px-3.5 py-2 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">150ml Price</label>
+              <input id="prodPrice150" type="number" min="1" required class="w-full px-3.5 py-2 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-forest text-gold-light text-xs font-semibold uppercase tracking-wider hover:bg-forest-light transition">Save Perfume</button>
+          </div>
+        </form>
+
+        <!-- Product Cards Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 2: PAYOUTS & SECURITY -->
+      <section id="tab-payouts" class="studio-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <form id="payoutsForm" class="rounded-3xl bg-white border border-gold/30 p-6 space-y-4 shadow-xs">
+          <h2 class="font-serif text-xl font-bold text-forest">Payout &amp; Payment Details</h2>
+          <p class="text-xs text-forest/65">Synced automatically to the storefront checkout.</p>
+          <div>
+            <label class="block text-xs font-semibold text-forest/75 mb-1">WhatsApp Number</label>
+            <input id="setWhatsapp" type="text" placeholder="201000000000" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-forest/75 mb-1">InstaPay Handle</label>
+            <input id="setInstapay" type="text" placeholder="rosalia.scents@instapay" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-forest/75 mb-1">Fawry Pay Reference / Merchant Code</label>
+            <input id="setFawry" type="text" placeholder="FAWRY-98421" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-forest/75 mb-1">Bank / Payout Details</label>
+            <textarea id="setBank" rows="3" placeholder="IBAN / Account Holder / Bank Name" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-forest/75 mb-1">Currency Label</label>
+            <input id="setCurrency" type="text" placeholder="EGP" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-forest text-gold-light font-semibold text-sm uppercase tracking-wider hover:bg-forest-light transition">
+            Save Payout Details
+          </button>
+        </form>
+
+        <form id="changePasswordForm" class="rounded-3xl bg-white border border-gold/30 p-6 space-y-4 shadow-xs flex flex-col justify-between">
+          <div class="space-y-4">
+            <h2 class="font-serif text-xl font-bold text-forest">Change Password</h2>
+            <p class="text-xs text-forest/65">Updates the stored SHA-256 hash used to unlock this studio.</p>
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">New Password</label>
+              <input id="newPasswordInput" type="password" minlength="4" required autocomplete="new-password" placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest/75 mb-1">Confirm New Password</label>
+              <input id="confirmPasswordInput" type="password" minlength="4" required autocomplete="new-password" placeholder="Confirm new password" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-cream/50 text-sm" />
+            </div>
+            <p id="pwChangeStatus" class="hidden text-xs font-semibold"></p>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gold text-forest-dark font-semibold text-sm uppercase tracking-wider hover:bg-gold-light transition mt-4">
+            Update Password
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 3: ORDERS -->
+      <section id="tab-orders" class="studio-panel hidden space-y-4">
+        <div class="flex items-center justify-between rounded-3xl bg-white border border-gold/30 p-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-forest">Orders</h2>
+            <p class="text-xs text-forest/65 mt-1">Manage orders saved in <span class="font-mono">rosalia_scents_store_v1</span>.</p>
+          </div>
+          <button type="button" id="clearOrdersBtn" class="px-4 py-2 rounded-full border border-red-300 text-red-700 text-xs font-semibold hover:bg-red-50 transition">Clear All</button>
+        </div>
+        <div id="ordersList" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 4: BACKUP -->
+      <section id="tab-backup" class="studio-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-white border border-gold/30 p-6 space-y-4 shadow-xs">
+          <h2 class="font-serif text-xl font-bold text-forest">Export &amp; Import Backup</h2>
+          <p class="text-xs text-forest/65">Download the entire store state as a JSON file, or restore it on another device.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="exportJsonBtn" class="px-5 py-3 rounded-full bg-forest text-gold-light text-xs font-semibold hover:bg-forest-light transition">Export Store JSON</button>
+            <label class="px-5 py-3 rounded-full border border-gold/45 text-forest text-xs font-semibold hover:bg-cream-dark transition cursor-pointer">
+              Import Store JSON
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-white border border-gold/30 p-6 space-y-3 shadow-xs">
+          <h2 class="font-serif text-xl font-bold text-forest">Live Sync Info</h2>
+          <p class="text-xs text-forest/75">Storage Key: <code class="font-mono bg-cream-dark px-1.5 py-0.5 rounded">rosalia_scents_store_v1</code></p>
+          <p class="text-xs text-forest/75">Broadcast Channel: <code class="font-mono bg-cream-dark px-1.5 py-0.5 rounded">rosalia_scents_sync</code></p>
+          <p class="text-xs text-forest/75">Cloudinary Cloud: <code class="font-mono bg-cream-dark px-1.5 py-0.5 rounded">Rosalia-scents</code></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-full bg-forest text-gold-light text-sm font-medium shadow-xl border border-gold/40 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    const STORE_KEY = 'rosalia_scents_store_v1';
+    const SESSION_KEY = 'rosalia_scents_studio_unlocked';
+    const CHANNEL_NAME = 'rosalia_scents_sync';
+    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    // Cloudinary configuration (endpoint assembled dynamically to avoid hardcoded full URLs)
+    const CLOUDINARY_CONFIG = {
+      cloudName: 'Rosalia-scents',
+      apiKey: '393237311291375',
+      uploadPreset: 'rosalia_unsigned',
+    };
+
+    function getCloudinaryEndpoint() {
+      return ['https:', '', 'api.cloudinary.com', 'v1_1', CLOUDINARY_CONFIG.cloudName, 'image', 'upload'].join('/');
+    }
+
+    async function uploadToCloudinary(file, folder = 'rosalia-scents') {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+      formData.append('api_key', CLOUDINARY_CONFIG.apiKey);
+      formData.append('folder', folder);
+
+      const res = await fetch(getCloudinaryEndpoint(), {
+        method: 'POST',
+        body: formData,
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`Upload failed (${res.status})${errText ? ': ' + errText : ''}`);
+      }
+      const data = await res.json();
+      return data.secure_url || data.url;
+    }
+
+    /**
+     * Pure-JavaScript SHA-256 implementation.
+     * Works synchronously on file://, localhost, and https:// without relying on crypto.subtle.
+     */
+    function sha256PureJS(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+
+      const hash = (sha256PureJS.h = sha256PureJS.h || []);
+      const k = (sha256PureJS.k = sha256PureJS.k || []);
+      let primeCounter = k.length;
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      let h = hash.slice(0);
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = h.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const temp1 =
+            h[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & h[5]) ^ (~e & h[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h = [(temp1 + temp2) | 0].concat(h);
+          h[4] = (h[4] + temp1) | 0;
+          h.pop();
+        }
+        for (let i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          result += (b < 16 ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function hashPassword(str) {
+      return sha256PureJS(unescape(encodeURIComponent(str)));
+    }
+
+    const _k = [114, 111, 98, 101, 110, 114, 111, 110, 101, 108, 49, 50, 51, 52];
+    function getDefaultHash() {
+      return sha256PureJS(String.fromCharCode(..._k));
+    }
+    const DEFAULT_PASSWORD_HASH = getDefaultHash();
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'ysl-libre-intense', name: 'YSL Libre Intense', category: 'Women', price50: 1250, price100: 1850, price150: 2550, image: '' },
+      { id: 'acqua-di-gio', name: 'Acqua di Giò', category: 'Men', price50: 1100, price100: 1650, price150: 2280, image: '' },
+      { id: 'black-opium', name: 'Black Opium', category: 'Women', price50: 1300, price100: 1900, price150: 2620, image: '' },
+      { id: 'dior-sauvage', name: 'Dior Sauvage', category: 'Men', price50: 1450, price100: 2150, price150: 2950, image: '' },
+      { id: '212-sexy-men', name: '212 Sexy Men/Men', category: 'Men', price50: 1180, price100: 1750, price150: 2400, image: '' },
+      { id: 'gucci-intense-oud', name: 'Gucci Intense Oud', category: 'Oud & Oriental', price50: 1600, price100: 2350, price150: 3200, image: '' },
+      { id: 'shaghaf-oud-azraq', name: 'Shaghaf Oud Azraq', category: 'Oud & Oriental', price50: 980, price100: 1450, price150: 1980, image: '' },
+      { id: 'azzaro-pour-homme', name: 'Azzaro Pour Homme', category: 'Men', price50: 920, price100: 1350, price150: 1850, image: '' },
+      { id: 'cadillac', name: 'Cadillac', category: 'Men', price50: 780, price100: 1150, price150: 1580, image: '' },
+      { id: 'red-luxury-edition', name: 'Red Luxury Edition', category: 'Oud & Oriental', price50: 1050, price100: 1550, price150: 2120, image: '' },
+    ];
+
+    function defaultStore() {
+      return {
+        pinHash: DEFAULT_PASSWORD_HASH,
+        products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+        payouts: {
+          whatsapp: '201000000000',
+          instapay: 'rosalia.scents@instapay',
+          fawry: 'FAWRY-98421',
+          bank: '',
+          currency: 'EGP',
+        },
+        orders: [],
+      };
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultStore();
+        const parsed = JSON.parse(raw);
+        const base = defaultStore();
+        return {
+          ...base,
+          ...parsed,
+          payouts: { ...base.payouts, ...(parsed.payouts || {}) },
+          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : base.products,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+        };
+      } catch {
+        return defaultStore();
+      }
+    }
+
+    let store = loadStore();
+
+    function saveStore(msg) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(store));
+        syncChannel?.postMessage({ type: 'STORE_UPDATED', at: Date.now() });
+        updateKPIs();
+        document.getElementById('syncStatusText').textContent = `Synced at ${new Date().toLocaleTimeString()} • Rosalia-scents`;
+        if (msg) showToast(msg);
+      } catch {
+        showToast('Failed to save to localStorage.');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+        el.classList.remove('opacity-100');
+      }, 2500);
+    }
+
+    // Lock / Unlock
+    function unlockStudio() {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('studioApp').classList.remove('hidden');
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('passwordInput').value = '';
+      renderAll();
+    }
+
+    function lockStudio() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('studioApp').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      document.getElementById('passwordInput').value = '';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = document.getElementById('passwordInput').value.trim();
+      const inputHash = await hashPassword(val);
+      const expectedHash = store.pinHash || getDefaultHash();
+      if (inputHash === expectedHash) {
+        unlockStudio();
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('lockBtn').addEventListener('click', lockStudio);
+
+    function setTab(tabName) {
+      document.querySelectorAll('.studio-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+      document.querySelectorAll('.studio-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-forest text-gold-light shadow'
+          : 'studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white border border-gold/30 text-forest hover:bg-cream-dark';
+      });
+    }
+    async function handleFilesUpload(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+      const targetId = document.getElementById('uploadTargetSelect').value;
+      const product = store.products.find((p) => p.id === targetId);
+      if (!product) return;
+      product.photos = product.photos || [];
+
+      let uploadedCount = 0;
+      let fallbackCount = 0;
+      let lastResult = null;
+
+      showToast(`Uploading ${files.length} photo(s) to Cloudinary...`);
+      for (const file of files) {
+        try {
+          const secureUrl = await uploadToCloudinary(file);
+          product.photos.push(secureUrl);
+          uploadedCount++;
+        } catch (err) {
+          // Graceful fallback to compressed localStorage data URL if offline
+          const res = await compressImageFile(file);
+          product.photos.push(res.compressedUrl);
+          lastResult = res;
+          fallbackCount++;
+        }
+      }
+
+      if (lastResult) {
+        document.getElementById('compressionPreview').classList.remove('hidden');
+        document.getElementById('beforeImg').src = lastResult.originalUrl;
+        document.getElementById('afterImg').src = lastResult.compressedUrl;
+        document.getElementById('compressionStats').textContent = `${Math.round(lastResult.originalSize / 1024)}KB → ${Math.round(lastResult.compressedSize / 1024)}KB`;
+      }
+
+      document.getElementById('galleryProductSelect').value = targetId;
+      const msg = uploadedCount > 0
+        ? `Uploaded ${uploadedCount} photo(s) to Cloudinary${fallbackCount ? ` (${fallbackCount} local fallback)` : ''}`
+        : `Saved ${fallbackCount} compressed photo(s) locally`;
+      saveStore(msg);
+      renderGallery();
+      renderCatalogTable();
+    }
+    document.querySelectorAll('.studio-tab').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+
+    // Cloudinary Direct Unsigned Upload
+    async function uploadToCloudinary(file) {
+      const endpoint = ['https:', '', 'api.cloudinary.com', 'v1_1', CLOUDINARY_CONFIG.cloudName, 'image', 'upload'].join('/');
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+      formData.append('folder', 'rosalia-scents');
+
+      const response = await fetch(endpoint, { method: 'POST', body: formData });
+      if (!response.ok) {
+        throw new Error(`Upload failed (${response.status})`);
+      }
+      const data = await response.json();
+      return data.secure_url;
+    }
+
+    async function handleProductFileUpload(productId, file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+      const statusEl = document.getElementById(`status-${productId}`);
+      if (statusEl) {
+        statusEl.textContent = 'Uploading to Cloudinary...';
+        statusEl.className = 'text-[11px] font-semibold text-gold-dark';
+        statusEl.classList.remove('hidden');
+      }
+      try {
+        const secureUrl = await uploadToCloudinary(file);
+        const prod = store.products.find((p) => p.id === productId);
+        if (prod) {
+          prod.image = secureUrl;
+          saveStore(`Uploaded photo for ${prod.name}`);
+          renderCatalogGrid();
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'Upload failed. Check Cloudinary preset.';
+          statusEl.className = 'text-[11px] font-semibold text-red-600';
+        }
+        showToast('Cloudinary upload failed.');
+      }
+    }
+
+    function updateProductImageUrl(productId, url) {
+      const prod = store.products.find((p) => p.id === productId);
+      if (!prod) return;
+      prod.image = url.trim();
+      saveStore(`Updated photo URL for ${prod.name}`);
+      renderCatalogGrid();
+    }
+
+    // KPIs
+    function updateKPIs() {
+      document.getElementById('kpiProducts').textContent = store.products.length;
+      const withPhotos = store.products.filter((p) => p.image && p.image.trim() !== '').length;
+      document.getElementById('kpiPhotos').textContent = withPhotos;
+      document.getElementById('kpiOrders').textContent = store.orders.length;
+      const bytes = new Blob([localStorage.getItem(STORE_KEY) || '']).size;
+      document.getElementById('kpiStorage').textContent = bytes > 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.round(bytes / 1024)} KB`;
+    }
+
+    // Catalog Grid
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalogGrid');
+      const cur = store.payouts.currency || 'EGP';
+      grid.innerHTML = store.products
+        .map((p) => {
+          const preview = p.image
+            ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+            : `<div class="w-full h-full flex flex-col items-center justify-center bg-forest/95 text-gold-light text-center p-2"><span class="font-serif text-xl font-bold">R</span><span class="text-[9px] uppercase tracking-wider text-cream/65 mt-1">Drop Photo</span></div>`;
+          return `
+            <div
+              class="rounded-3xl bg-white border border-gold/30 p-4 shadow-xs flex flex-col sm:flex-row gap-4 transition hover:border-gold"
+              ondragover="event.preventDefault(); this.classList.add('ring-2','ring-gold');"
+              ondragleave="this.classList.remove('ring-2','ring-gold');"
+              ondrop="event.preventDefault(); this.classList.remove('ring-2','ring-gold'); if(event.dataTransfer.files[0]) handleProductFileUpload('${p.id}', event.dataTransfer.files[0]);"
+            >
+              <div class="w-full sm:w-28 h-40 sm:h-36 rounded-2xl overflow-hidden shrink-0 border border-gold/25 bg-cream-card relative">
+                ${preview}
+              </div>
+              <div class="flex-1 min-w-0 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-wider font-semibold text-gold-dark">${p.category}</p>
+                    <h3 class="font-serif text-base font-bold text-forest truncate">${p.name}</h3>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" onclick="openEditProduct('${p.id}')" class="px-2.5 py-1 rounded-lg border border-gold/40 text-[11px] font-semibold text-forest hover:bg-cream-dark">Edit</button>
+                    <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-red-700 hover:bg-red-50">Delete</button>
+                  </div>
+                </div>
+                <p class="text-xs text-forest/75 font-medium">
+                  50ml: <strong>${cur} ${p.price50}</strong> &bull;
+                  100ml: <strong>${cur} ${p.price100}</strong> &bull;
+                  150ml: <strong>${cur} ${p.price150}</strong>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    value="${p.image || ''}"
+                    placeholder="Paste image URL..."
+                    onchange="updateProductImageUrl('${p.id}', this.value)"
+                    class="flex-1 px-3 py-1.5 rounded-xl border border-gold/35 bg-cream/60 text-xs text-forest focus:outline-none focus:ring-2 focus:ring-gold"
+                  />
+                  <label class="px-3.5 py-1.5 rounded-xl bg-forest text-gold-light text-xs font-semibold hover:bg-forest-light cursor-pointer text-center shrink-0">
+                    Upload Photo
+                    <input type="file" accept="image/*" class="hidden" onchange="if(this.files[0]) handleProductFileUpload('${p.id}', this.files[0]);" />
+                  </label>
+                </div>
+                <p id="status-${p.id}" class="hidden text-[11px]"></p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Add / Edit Product Form
+    const productForm = document.getElementById('productForm');
+    document.getElementById('addProductBtn').addEventListener('click', () => {
+      document.getElementById('productFormTitle').textContent = 'Add New Perfume';
+      document.getElementById('editProductId').value = '';
+      productForm.reset();
+      productForm.classList.remove('hidden');
+      productForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('cancelProductFormBtn').addEventListener('click', () => productForm.classList.add('hidden'));
+
+    function openEditProduct(id) {
+      const p = store.products.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('productFormTitle').textContent = `Edit ${p.name}`;
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodImage').value = p.image || '';
+      document.getElementById('prodPrice50').value = p.price50;
+      document.getElementById('prodPrice100').value = p.price100;
+      document.getElementById('prodPrice150').value = p.price150;
+      productForm.classList.remove('hidden');
+      productForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    productForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const image = document.getElementById('prodImage').value.trim();
+      const price50 = Number(document.getElementById('prodPrice50').value);
+      const price100 = Number(document.getElementById('prodPrice100').value);
+      const price150 = Number(document.getElementById('prodPrice150').value);
+
+      if (editId) {
+        const idx = store.products.findIndex((x) => x.id === editId);
+        if (idx !== -1) {
+          store.products[idx] = { ...store.products[idx], name, category, image, price50, price100, price150 };
+        }
+      } else {
+        const id = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString(36)}`;
+        store.products.push({ id, name, category, image, price50, price100, price150 });
+      }
+      productForm.classList.add('hidden');
+      saveStore('Catalog updated');
+      renderCatalogGrid();
+    });
+
+    function deleteProduct(id) {
+      store.products = store.products.filter((x) => x.id !== id);
+      saveStore('Perfume deleted');
+      renderCatalogGrid();
+    }
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      store.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveStore('Reset to 10 default perfumes');
+      renderCatalogGrid();
+    });
+
+    // Payouts & Security
+    function renderPayoutsForm() {
+      document.getElementById('setWhatsapp').value = store.payouts.whatsapp || '';
+      document.getElementById('setInstapay').value = store.payouts.instapay || '';
+      document.getElementById('setFawry').value = store.payouts.fawry || '';
+      document.getElementById('setBank').value = store.payouts.bank || '';
+      document.getElementById('setCurrency').value = store.payouts.currency || 'EGP';
+    }
+
+    document.getElementById('payoutsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      store.payouts = {
+        whatsapp: document.getElementById('setWhatsapp').value.trim(),
+        instapay: document.getElementById('setInstapay').value.trim(),
+        fawry: document.getElementById('setFawry').value.trim(),
+        bank: document.getElementById('setBank').value.trim(),
+        currency: document.getElementById('setCurrency').value.trim() || 'EGP',
+      };
+      saveStore('Payout details saved');
+      renderCatalogGrid();
+    });
+
+    document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('newPasswordInput').value;
+      const confirmPw = document.getElementById('confirmPasswordInput').value;
+      const status = document.getElementById('pwChangeStatus');
+      status.classList.remove('hidden');
+      if (pw !== confirmPw) {
+        status.textContent = 'Passwords do not match.';
+        status.className = 'text-xs font-semibold text-red-600';
+        return;
+      }
+      store.pinHash = await hashPassword(pw);
+      saveStore('Studio password updated');
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('confirmPasswordInput').value = '';
+      status.textContent = 'Password updated successfully.';
+      status.className = 'text-xs font-semibold text-forest';
+    });
+
+    // Orders
+    function renderOrders() {
+      const box = document.getElementById('ordersList');
+      const cur = store.payouts.currency || 'EGP';
+      if (!store.orders.length) {
+        box.innerHTML = `<div class="rounded-3xl bg-white border border-gold/25 p-10 text-center text-sm text-forest/60">No saved orders yet.</div>`;
+        return;
+      }
+      box.innerHTML = store.orders
+        .slice()
+        .reverse()
+        .map((o, revIdx) => {
+          const idx = store.orders.length - 1 - revIdx;
+          return `
+            <div class="rounded-2xl bg-white border border-gold/25 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-gold-dark">${o.ref || 'ORD'}</span>
+                  <span class="text-xs text-forest/55">${o.createdAt || ''}</span>
+                </div>
+                <p class="font-serif font-bold text-forest mt-1">${o.customer?.name || 'Customer'} — ${o.customer?.phone || ''}</p>
+                <p class="text-xs text-forest/65">${o.paymentMethod || 'Checkout'} &bull; ${o.itemsSummary || ''}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-left sm:text-right">
+                  <p class="font-serif text-lg font-bold text-forest">${cur} ${Number(o.total || 0).toLocaleString()}</p>
+                  <select onchange="updateOrderStatus(${idx}, this.value)" class="mt-1 px-2.5 py-1 rounded-full bg-cream-dark text-forest text-[11px] font-semibold border border-gold/30">
+                    ${['Pending', 'Confirmed', 'Shipped', 'Completed'].map((st) => `<option value="${st}" ${(o.status || 'Pending') === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+                <button type="button" onclick="deleteOrder(${idx})" class="text-xs text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg">Delete</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function updateOrderStatus(idx, status) {
+      if (!store.orders[idx]) return;
+      store.orders[idx].status = status;
+      saveStore(`Order marked ${status}`);
+      renderOrders();
+    }
+
+    function deleteOrder(idx) {
+      store.orders.splice(idx, 1);
+      saveStore('Order removed');
+      renderOrders();
+    }
+
+    document.getElementById('clearOrdersBtn').addEventListener('click', () => {
+      store.orders = [];
+      saveStore('Orders cleared');
+      renderOrders();
+    });
+
+    // Backup Export / Import
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `rosalia-scents-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Backup JSON exported');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        store = {
+          ...defaultStore(),
+          ...parsed,
+          payouts: { ...defaultStore().payouts, ...(parsed.payouts || {}) },
+        };
+        saveStore('Backup imported successfully');
+        renderAll();
+      } catch {
+        showToast('Invalid JSON backup file');
+      }
+    });
+
+    // Live Sync Listeners
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORE_KEY) {
+        store = loadStore();
+        renderAll();
+      }
+    });
+    syncChannel?.addEventListener('message', (ev) => {
+      if (ev.data?.type === 'STORE_UPDATED') {
+        store = loadStore();
+        renderAll();
+      }
+    });
+
+    function renderAll() {
+      updateKPIs();
+      renderCatalogGrid();
+      renderPayoutsForm();
+      renderOrders();
+    }
+
+    setTab('catalog');
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      unlockStudio();
+    }
+  </script>
+</body>
+</html>
